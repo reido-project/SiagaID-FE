@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /* disable dev tool bubble N */
+  devIndicators: false,
+
   /* config options here */
   experimental: {
     agentFeedback: true,
