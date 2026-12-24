@@ -1,21 +1,34 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, MapPinPlus, Search, Sparkles } from "lucide-react";
 
 const menu = [
   { label: "Beranda", href: "/", icon: House },
-  { label: "Cari", href: "/cari", icon: Search },
-  { label: "Asisten AI", href: "/asisten", icon: Sparkles },
+  { label: "Cari", href: "/search", icon: Search },
+  { label: "Asisten AI", href: "/chat", icon: Sparkles },
 ];
 
 export default function Navbar() {
-  const path = usePathname();
+  return (
+    <Suspense fallback={<NavbarView path="" />}>
+      <ActiveNavbar />
+    </Suspense>
+  );
+}
 
+function ActiveNavbar() {
+  const pathname = usePathname();
+  return <NavbarView path={pathname.startsWith("/facility/") ? "/search" : pathname} />;
+}
+
+function NavbarView({ path }: { path: string }) {
   return (
     <>
-    <header className="sticky top-0 z-20 border-b border-gray-200 bg-white text-[#10261f] md:static">        <div className="flex w-full items-center justify-between px-5 py-4 md:px-10">
+    <header className="sticky top-0 z-20 border-b border-gray-200 bg-white text-[#10261f]">
+        <div className="flex w-full items-center justify-between px-5 py-4 md:px-10">
           <Link href="/" className="flex items-center gap-3">
             <span className="rounded-xl bg-[#12302b] p-2.5 text-white">
               <MapPinPlus size={20} />
