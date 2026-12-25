@@ -39,7 +39,7 @@ SiagaID adalah aplikasi web untuk membantu masyarakat menemukan informasi layana
    npm install
    ```
 
-3. Salin `.env.example` menjadi `.env` (atau `.env.local`) dan sesuaikan URL backend:
+3. Salin `.env.example` menjadi `.env` dan sesuaikan URL backend:
 
    ```env
    API_URL=http://localhost:8080
@@ -57,11 +57,11 @@ SiagaID adalah aplikasi web untuk membantu masyarakat menemukan informasi layana
 
 ## Perintah yang tersedia
 
-| Perintah | Kegunaan |
-| --- | --- |
-| `npm run dev` | Menjalankan server development |
-| `npm run lint` | Memeriksa kode dengan ESLint |
-| `npm run build` | Membuat build production |
+| Perintah        | Kegunaan                                                                |
+| --------------- | ----------------------------------------------------------------------- |
+| `npm run dev`   | Menjalankan server development                                          |
+| `npm run lint`  | Memeriksa kode dengan ESLint                                            |
+| `npm run build` | Membuat build production                                                |
 | `npm run start` | Menjalankan build production (jalankan `npm run build` terlebih dahulu) |
 
 ## Konfigurasi backend dan database
